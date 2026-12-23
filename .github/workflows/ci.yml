@@ -3,8 +3,14 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
 jobs:
   build_test_job:
+    permissions:
+      contents: read
+      pull-requests: write # coverage comment on the PR
     name: 'Build and test job'
     runs-on: ${{ matrix.os }}
     strategy:
@@ -13,7 +19,7 @@ jobs:
     steps:
 
     - name: 'Checking out repo code'
-      uses: actions/checkout@v2
+      uses: actions/checkout@v2.8.0
 
     - name: 'Validate build'
       run: |
